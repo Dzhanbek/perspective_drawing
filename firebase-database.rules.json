@@ -1,0 +1,114 @@
+{
+  "rules": {
+    "rooms": {
+      ".read": true,
+      ".indexOn": "created_at"
+    },
+    "chats": {
+      "$room": {
+        ".read": true,
+        ".indexOn": "timestamp",
+        "$message": {
+          ".write": "auth != null && ((newData.child('moderated').val() == true && data.exists() && auth.token.email_verified == true && auth.token.email == 'vitruviy.academy@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com') || (!data.exists() && newData.exists() && newData.child('ownerUid').val() == auth.uid && !newData.child('source').exists() && !newData.child('moderated').exists() && $message.matches(/^[-A-Za-z0-9_]{20}$/) && root.child('rooms').child($room).exists()) || (data.exists() && data.child('ownerUid').val() == auth.uid && (!newData.exists() || (newData.child('ownerUid').val() == auth.uid && newData.child('timestamp').val() == data.child('timestamp').val() && !newData.child('source').exists() && !newData.child('moderated').exists()))))",
+          ".validate": "(newData.child('moderated').val() == true && newData.hasChildren(['moderated', 'timestamp']) && newData.child('timestamp').val() == data.child('timestamp').val() && !newData.hasChild('text') && !newData.hasChild('attachment')) || (newData.hasChildren(['author', 'text', 'timestamp', 'ownerUid']) && newData.child('author').isString() && newData.child('text').isString() && newData.child('timestamp').isNumber())",
+          "attachment": {
+            ".validate": "newData.hasChildren(['type', 'url'])",
+            "type": {
+              ".validate": "newData.val() == 'image/jpeg'"
+            },
+            "name": {
+              ".validate": "newData.isString()"
+            },
+            "url": {
+              ".validate": "newData.isString() && newData.val().length <= 360000 && newData.val().matches(/^data:image\\/jpeg;base64,\\/9j\\/[A-Za-z0-9+\\/]*={0,2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "sandboxPaidChats": {
+      "$room": {
+        ".read": "auth != null && root.child('sandboxPaidMembers').child($room).child(auth.uid).val() == true",
+        ".indexOn": "timestamp",
+        "$message": {
+          ".write": "(auth != null && root.child('sandboxPaidMembers').child($room).child(auth.uid).val() == true) && (auth != null && ((newData.child('moderated').val() == true && data.exists() && auth.token.email_verified == true && auth.token.email == 'vitruviy.academy@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com') || (!data.exists() && newData.exists() && newData.child('ownerUid').val() == auth.uid && !newData.child('source').exists() && !newData.child('moderated').exists() && $message.matches(/^[-A-Za-z0-9_]{20}$/) && true) || (data.exists() && data.child('ownerUid').val() == auth.uid && (!newData.exists() || (newData.child('ownerUid').val() == auth.uid && newData.child('timestamp').val() == data.child('timestamp').val() && !newData.child('source').exists() && !newData.child('moderated').exists())))))",
+          ".validate": "(newData.child('moderated').val() == true && newData.hasChildren(['moderated', 'timestamp']) && newData.child('timestamp').val() == data.child('timestamp').val() && !newData.hasChild('text') && !newData.hasChild('attachment')) || (newData.hasChildren(['author', 'text', 'timestamp', 'ownerUid']) && newData.child('author').isString() && newData.child('text').isString() && newData.child('timestamp').isNumber())",
+          "attachment": {
+            ".validate": "newData.hasChildren(['type', 'url'])",
+            "type": {
+              ".validate": "newData.val() == 'image/jpeg'"
+            },
+            "name": {
+              ".validate": "newData.isString()"
+            },
+            "url": {
+              ".validate": "newData.isString() && newData.val().length <= 360000 && newData.val().matches(/^data:image\\/jpeg;base64,\\/9j\\/[A-Za-z0-9+\\/]*={0,2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "sandboxPaidMembers": {
+      "$room": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid"
+        }
+      }
+    },
+    "paidChats": {
+      "$room": {
+        ".read": "auth != null && (root.child('paidMembers').child($room).child(auth.uid).val() == true || (auth.token.email_verified == true && auth.token.email == 'vitruviy.academy@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com'))",
+        ".indexOn": "timestamp",
+        "$message": {
+          ".write": "(auth != null && (root.child('paidMembers').child($room).child(auth.uid).val() == true || (auth.token.email_verified == true && auth.token.email == 'vitruviy.academy@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com'))) && (auth != null && ((newData.child('moderated').val() == true && data.exists() && auth.token.email_verified == true && auth.token.email == 'vitruviy.academy@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com') || (!data.exists() && newData.exists() && newData.child('ownerUid').val() == auth.uid && !newData.child('source').exists() && !newData.child('moderated').exists() && $message.matches(/^[-A-Za-z0-9_]{20}$/) && root.child('paidRooms').child($room).exists()) || (data.exists() && data.child('ownerUid').val() == auth.uid && (!newData.exists() || (newData.child('ownerUid').val() == auth.uid && newData.child('timestamp').val() == data.child('timestamp').val() && !newData.child('source').exists() && !newData.child('moderated').exists())))))",
+          ".validate": "(newData.child('moderated').val() == true && newData.hasChildren(['moderated', 'timestamp']) && newData.child('timestamp').val() == data.child('timestamp').val() && !newData.hasChild('text') && !newData.hasChild('attachment')) || (newData.hasChildren(['author', 'text', 'timestamp', 'ownerUid']) && newData.child('author').isString() && newData.child('text').isString() && newData.child('timestamp').isNumber())",
+          "attachment": {
+            ".validate": "newData.hasChildren(['type', 'url'])",
+            "type": {
+              ".validate": "newData.val() == 'image/jpeg'"
+            },
+            "name": {
+              ".validate": "newData.isString()"
+            },
+            "url": {
+              ".validate": "newData.isString() && newData.val().length <= 360000 && newData.val().matches(/^data:image\\/jpeg;base64,\\/9j\\/[A-Za-z0-9+\\/]*={0,2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "paidRooms": {
+      "$room": {
+        ".read": "auth != null && (root.child('paidMembers').child($room).child(auth.uid).val() == true || (auth.token.email_verified == true && auth.token.email == 'vitruviy.academy@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com'))"
+      }
+    },
+    "paidMembers": {
+      "$room": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid"
+        }
+      }
+    },
+    "paidAccess": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid"
+      }
+    },
+    "paidReceipts": {
+      "$uid": {
+        "$order": {
+          ".read": "auth != null && auth.uid == $uid"
+        }
+      }
+    }
+  }
+}

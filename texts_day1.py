@@ -1,0 +1,53 @@
+# texts_day1.py
+
+DAY1_MESSAGES = [
+    "Hi everyone! I'm {name}. Looking forward to this.",
+    "Hello all! I'm {name}, a painter and poet. Nice to meet you all!",
+    "Hi! I'm {name}. I have always had problems with perspective!",
+    "I'm {name}. I also struggle with perspective!",
+    "I'm {name}. I just started drawing and perspective is something strange...",
+    "Hi, I'm {name}. Looking forward to learning about perspective.",
+    "Hi everyone! I'm {name}, joining from Barcelona!",
+    "Hey! I'm {name}. Excited to learn.",
+    "Hi everybody..I am {name}. I like painting architecture.",
+    "Hi everyone. I am {name}. I'm a novice.",
+    "Hello everyone. I am {name}. Am a second year student of artschool!",
+    "Hi everyone! I'm {name}. I'm completely new to perspective drawing.",
+    "Hi, I'm {name} from Italy. I like painting with watercolors.",
+    "Hello! My name is {name} and I look forward to re-learning perspective!",
+    "Hello everyone! This is {name} from Hellas (Greece).",
+    "Hi, joining from Stockholm Sweden. I'm {name}.",
+    "I'm {name}. I need to understand perspective to make drawings look right.",
+    "Hello everyone! I'm {name} from Bulgaria.",
+    "Hi, looking forward to this very much.. I'm {name}.",
+    "Hello from California central coast. I'm {name}.",
+    "Hi, I'm {name}. Just downloaded the workbook, can't wait to start!"
+]
+
+IMAGE_CAPTIONS = [
+    "Here's what I managed to make today!",
+    "Finally finished, take a look!",
+    "Look what I made!",
+    "This is how my model turned out.",
+    "I actually like how it came out!",
+    "Look at the little house I made.",
+    "Here's my model!",
+    "This is my construction, not bad I think.",
+    "Yay, I managed to put it together!",
+    "I think I did it!",
+    "This took me so much time!",
+    "It took me ages to put it together.",
+    "I feel like I've been gluing this forever 😂",
+    "Spent almost the whole evening on this.",
+    "The first version didn't work out, so I had to start over.",
+    "I had to redo it, but it looks better now.",
+    "Printed it again, and now it worked!",
+    "The second time around, it was much easier.",
+    "Redid the whole thing, and I'm happy with the result now.",
+    "I had to throw the first one away, but the second one turned out great!",
+    "The first model went straight into the bin 😂",
+    "Second time's the charm!",
+    "The last time I did something like this was back in school.",
+    "This really takes me back to my school days!",
+    "Feels like being a kid again."
+]

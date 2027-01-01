@@ -1,0 +1,31 @@
+{
+  "hosting": {
+    "site": "perspective-marathones",
+    "public": "web-chat",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.py",
+      "demo.html"
+    ],
+    "predeploy": [
+      "mkdir -p \"$RESOURCE_DIR/workbooks\" && cp \"$PROJECT_DIR/pdfs/workbook_ru.pdf\" \"$PROJECT_DIR/pdfs/workbook_en.pdf\" \"$PROJECT_DIR/pdfs/workbook_es.pdf\" \"$RESOURCE_DIR/workbooks/\"",
+      "mkdir -p \"$RESOURCE_DIR/intro\" && cp \"$PROJECT_DIR/videos/intro/intro_ru.mp4\" \"$PROJECT_DIR/videos/intro/intro_en.mp4\" \"$PROJECT_DIR/videos/intro/intro_es.mp4\" \"$RESOURCE_DIR/intro/\""
+    ],
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  },
+  "database": {
+    "rules": "firebase-database.rules.json"
+  }
+}
